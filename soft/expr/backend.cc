@@ -143,13 +143,21 @@ void Backend::SwitchToBank1() {
 
 void Backend::FreeTheRegisters(RegsBank0& bank0, const Operation& op) {
   size_t var_cnt = op.live_out_vars.size();  // this variables are still alive after instruction
+  if (var_cnt != op.live_in_vars.size())
+    throw logic_error("live_out_vars and live_in_vars have different size!");
+
   for (size_t i = 0; i < var_cnt; i++) {
     if (op.live_in_vars[i] && !op.live_out_vars[i]) {  // var has died
-      string reg_name = idx_to_var_[i];
-      size_t idx = bank0.GetIndexOfVar(reg_name);
-      cout << "variable with idx == " << i
-           << ", var_name: " << bank0[idx] << " has died" << endl;
-      cout << "reg_name: " << reg_name << ", reg_idx: " << idx << endl;
+      string var_name = idx_to_var_[i];
+      cout << "var_name: " << var_name << endl;
+      size_t idx = bank0.GetIndexOfVar(var_name);
+      if (idx == RegsBank0::npos)
+        continue;
+
+      cout << "idx: " << idx << endl;
+      cout << "variable with idx == " << idx
+           << ", var_name: " << var_name << " has died" << endl;
+
       bank0.FreeTheRegister(idx);
       cout << bank0.DumpRegs() << endl;
     }
@@ -279,7 +287,7 @@ void Backend::GenerateCode(vector<Operation> code) {
       GenerateInvertion(bank0, op);
     } else if (op.op_type() == otRelational) {
       GenerateRelOps(bank0, op);
-    } else if (op.op_type() == otAssignment) {  // empty op_name means assignment
+    } else if (op.op_type() == otAssignment) {
       Var v;
       if (!getVar(op.res_arg, v)) {
         cout << "Variable " << op.res_arg << " was not declared" << endl;
