@@ -124,6 +124,26 @@ class CodeCollector: public Visitor {
                           asop_node->get_num_pos(), "", otAssignment);
   }
 
+  void Visit(AddressOf* addrop_node) override {
+    if (!addrop_node->child) {
+      cout << FuncGuard::stack_str() << "AddressOf.child == nullptr" << endl;
+      return;
+    }
+
+    Name* name_node = dynamic_cast<Name*>(addrop_node->child.get());
+    if (!name_node) {
+      cout << FuncGuard::stack_str() << "Error. child node is not variable (Name class)" << endl;
+      return;
+    }
+
+    cout << FuncGuard::stack_str()
+         << addrop_node->name() << " = "
+         << addrop_node->child->name() << endl;
+
+    res_code.emplace_back(addrop_node->name(), addrop_node->op(), "",
+                          npNone, addrop_node->child->name(), otAssignment, true);
+  }
+
   void Visit(BinOp* binop_node) override {
     if (!binop_node->left)
       cout << "left node is nullptr" << endl;
@@ -158,7 +178,6 @@ class CodeCollector: public Visitor {
       d = c + 5
   */
   void Visit(IfStatement* if_node) override {
-    cout << "Visit(IfStatement*)" << endl;
     if (!if_node->then_body)
       cout << "then_body node is nullptr" << endl;
     else if (!if_node->cond)
@@ -192,10 +211,12 @@ class CodeCollector: public Visitor {
   }
 
   void Visit(Name*) override {
+    cout << "Visit(Name*)" << endl;
     // name value will be used by other nodes
   }
 
   void Visit(Node*) override {
+    cout << "Visit(Node*)" << endl;
   }
 
   void Visit(RelationalOp* relop_node) {

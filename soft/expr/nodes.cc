@@ -101,8 +101,8 @@ DataType AssignOp::data_type() {
     return dtNotInitialize;
 }
 
-AddressOf::AddressOf(std::unique_ptr<Node> n)
-  : Node(ntAddressOf), child(std::move(n)) {
+AddressOf::AddressOf(string nm, unique_ptr<Node> n)
+  : Node(ntAddressOf), child(std::move(n)), name_(nm) {
 }
 
 DataType AddressOf::data_type() {

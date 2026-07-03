@@ -15,9 +15,9 @@
 
 class AddressOf: public Node {
  public:
-  AddressOf(std::unique_ptr<Node> n);
+  AddressOf(std::string nm, std::unique_ptr<Node> n);
 
-  std::string name() const override { return "addrof"; }
+  std::string name() const override { return name_; }
   std::string op() const override { return "#"; }
 
   DataType data_type() override;
@@ -28,6 +28,9 @@ class AddressOf: public Node {
   }
 
   std::unique_ptr<Node> child;
+
+ private:
+  std::string name_{"ao"};
 };
 
 class AssignOp: public Node {

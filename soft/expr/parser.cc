@@ -111,12 +111,12 @@ Program             ::= GlobalDeclarations FunctionDefinitions;
 
 */
 
-std::unique_ptr<Node> prim();
-std::unique_ptr<Node> term();
-std::unique_ptr<Node> expr();
-std::unique_ptr<Node> assign();
-std::unique_ptr<Node> declare();
-std::unique_ptr<Node> stmt();
+unique_ptr<Node> prim();
+unique_ptr<Node> term();
+unique_ptr<Node> expr();
+unique_ptr<Node> assign();
+unique_ptr<Node> declare();
+unique_ptr<Node> stmt();
 
 int tmp_var_counter {0};
 string new_tmp() {
@@ -163,7 +163,7 @@ unique_ptr<Node> prim_numbersign() {
   Token t = Lexer::instance().currentToken();
   if (t != tName)
     throw logic_error("Error. Waiting for name. You can get only variable address");
-  return make_unique<AddressOf>(prim());
+  return make_unique<AddressOf>(new_tmp(), prim());
 }
 
 unique_ptr<Node> prim_lbracket() {
