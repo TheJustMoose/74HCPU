@@ -5,8 +5,6 @@
 using namespace std;
 
 void Optimize(vector<Operation>& res_code) {
-  vector<size_t> can_be_optimized {};
-
   if (res_code.size() <= 1)
     return;
 
@@ -15,10 +13,10 @@ void Optimize(vector<Operation>& res_code) {
   // t0 is temporary variable, so we can remove second line of code and patch first line
   // result: x = 1
 
+  vector<size_t> can_be_optimized;
   for (size_t i = 0; i < res_code.size() - 1; i++) {
     if (res_code[i].res_in_temp && ! res_code[i + 1].res_in_temp &&
         res_code[i].res_arg == res_code[i + 1].left_arg) {
-
       cout << "Will merge " << i << " with " << i + 1 << " operations" << endl;
       cout << "i   " << res_code[i].str() << endl;
       cout << "i+1 " << res_code[i + 1].str() << endl;
