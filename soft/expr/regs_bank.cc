@@ -113,9 +113,9 @@ string RegsBank0::DumpRegs() {
   return res;
 }
 
-size_t RegsBank0::GetIndexOfVar(string name) {
+std::optional<size_t> RegsBank0::GetIndexOfVar(string name) {
   for (size_t i = 0; i < bank0_.size(); i++)
     if (bank0_[i] == name)
       return i;
-  return npos;  // TODO: replace it to std::optional
+  return std::nullopt;
 }

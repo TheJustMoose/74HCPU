@@ -150,15 +150,15 @@ void Backend::FreeTheRegisters(RegsBank0& bank0, const Operation& op) {
     if (op.live_in_vars[i] && !op.live_out_vars[i]) {  // var has died
       string var_name = idx_to_var_[i];
       cout << "var_name: " << var_name << endl;
-      size_t idx = bank0.GetIndexOfVar(var_name);
-      if (idx == RegsBank0::npos)
+      std::optional<size_t> idx = bank0.GetIndexOfVar(var_name);
+      if (!idx.has_value())
         continue;
 
-      cout << "idx: " << idx << endl;
-      cout << "variable with idx == " << idx
+      cout << "idx: " << *idx << endl;
+      cout << "variable with idx == " << *idx
            << ", var_name: " << var_name << " has died" << endl;
 
-      bank0.FreeTheRegister(idx);
+      bank0.FreeTheRegister(*idx);
       cout << bank0.DumpRegs() << endl;
     }
   }

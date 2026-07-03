@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <map>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -10,7 +11,6 @@ class ISpillable;
 class RegsBank0 {
  public:
   static const size_t RegCnt {8};
-  static const size_t npos {static_cast<size_t>(-1)};
 
   RegsBank0(ISpillable* p_spill,
             std::map<std::string, uint16_t> var_addrs,
@@ -29,7 +29,7 @@ class RegsBank0 {
     return bank0_[idx];
   }
 
-  size_t GetIndexOfVar(std::string name);
+  std::optional<size_t> GetIndexOfVar(std::string name);
 
  private:
   ISpillable* p_spill_ {nullptr};
