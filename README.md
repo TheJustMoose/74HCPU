@@ -71,7 +71,7 @@ Not a very scary instruction set discrete logic processor.
 | BRNCH |NOP/STOP|   1111 111x   | FF 1111 1111| | No OPeration (LSB is 0) or STOP CPU (LSB is 1)              |
 |----------------------------------------------|-|-------------------------------------------------------------|
 ```
-\* - means ZF, CF, HCF [flags](#flags-register), \+ - means GF, EQ, LF flags
+\* - means ZF, CF, HC [flags](#flags-register), \+ - means GF, EQ, LF flags
 
 ### Registers
 74HCPU has two register banks.
@@ -91,7 +91,6 @@ You can change the active bank by writing BF bit of the [flags register](#flags-
 <table>
 <tr>
 <td>
-
 |Name|Usage|
 |---|---|
 |V|Video Pointer (**17** bits)|
@@ -100,8 +99,8 @@ You can change the active bank by writing BF bit of the [flags register](#flags-
 |X|Pointer 0 (16 bits), e.g. Source|
 16 bit pointers
 </td>
-<td>
 
+<td>
 |Name|Name|
 |---|---|
 |VH|VL|
@@ -109,7 +108,8 @@ You can change the active bank by writing BF bit of the [flags register](#flags-
 |YH|YL|
 |XH|XL|
 or 8 bit registers
-</td></tr>
+</td>
+</tr>
 </table>
 
 Also, you can use the registers of bank 1 in the same way as bank 0: R0, R1, ... R7
@@ -132,18 +132,18 @@ You can use it:\
 CMD Rd, Rs\
 Where Rd is destination register.\
 And Rs is source register.\
-These commands work like this:
-Rd := Rd CMD Rs
-For example, ADD command does this:
-ADD R0, R1 -> R0 := R0 + R1
-Also you can use immediate value:
-CMD Rd, CONST
+These commands work like this:\
+Rd := Rd CMD Rs\
+For example, ADD command does this:\
+ADD R0, R1 -> R0 := R0 + R1\
+Also you can use immediate value:\
+CMD Rd, CONST\
 (You can use CONST with any command: ADD, ADDC, AND, OR, XOR, MUL, MOV...)
 
-The only exception to the use of the Rd register is MUL command.
-A pair of registers is needed to store the multiplication results.
-For example:
-MUL R1, R2 will store result into R1:R0 pair.
+The only exception to the use of the Rd register is MUL command.\
+A pair of registers is needed to store the multiplication results.\
+For example:\
+MUL R1, R2 will store result into R1:R0 pair.\
 That is, R1:R0 := R1 * R2.
 
 ### MUL Examples
@@ -162,57 +162,57 @@ MUL R2, R7 -> R3:R2  := R2 * R7
 ```
 
 #### Register pairs  
-The MUL command uses the following register pairs to store result:  
-R1:R0 (when Rd is R0 or R1)  
-R3:R2 (when Rd is R2 or R3)  
-R5:R4 (when Rd is R4 or R5)  
-R7:R6 (when Rd is R6 or R7)  
+The MUL command uses the following register pairs to store result:\
+R1:R0 (when Rd is R0 or R1)\
+R3:R2 (when Rd is R2 or R3)\
+R5:R4 (when Rd is R4 or R5)\
+R7:R6 (when Rd is R6 or R7)\
 Rd is used to select output register pair.
 
 ### Instruction options  
-C - Low byte [of command] contains constant value (1) or options (0).  
-Z - Will reset high nibble of SRC register before use.  
-z - Will reset low nibble of SRC register before use.  
-I - Will invert high nibble of SRC register before use.  
-i - Will invert low nibble of SRC register before use.  
-F - Set CF flag to TRUE while executing command.  
-W - Command will work with word, not byte.  
-V - Command will work with Video RAM.  
-D - Down, decrease pointer after command.  
-U - Up, increase pointer after command.  
-OFFSET4 - 4 bit size int offset to current pointer.  
-O - Out will write to high nibble of port.  
-o - Out will write to low nibble of port.  
-X - Out will toggle bits of port by mask in register.  
-SRC - Index of source register (0-7).  
-DST - Index of destination register (0-7).  
-TYP - Kind of unary operation (0-3).  
-EXT - Index of pointer register (0-3).  
+C - Low byte [of command] contains constant value (1) or options (0).\
+Z - Will reset high nibble of SRC register before use.\
+z - Will reset low nibble of SRC register before use.\
+I - Will invert high nibble of SRC register before use.\
+i - Will invert low nibble of SRC register before use.\
+F - Set CF flag to TRUE while executing command.\
+W - Command will work with word, not byte.\
+V - Command will work with Video RAM.\
+D - Down, decrease pointer after command.\
+U - Up, increase pointer after command.\
+OFFSET4 - 4 bit size int offset to current pointer.\
+O - Out will write to high nibble of port.\
+o - Out will write to low nibble of port.\
+X - Out will toggle bits of port by mask in register.\
+SRC - Index of source register (0-7).\
+DST - Index of destination register (0-7).\
+TYP - Kind of unary operation (0-3).\
+EXT - Index of pointer register (0-3).\
 PORT + PRT - 5 bit of port index.
 
 ### UNO - unary commands  
-There are four unary commands: LSR, LSRC, INV, SWAP.  
-LSR shift register bits to the right. CF flag get value of right (low) bit.  
-LSRC do same, but left (high) bit get value of CF.  
-SWAP simply swap the nibbles.  
+There are four unary commands: LSR, LSRC, INV, SWAP.\
+LSR shift register bits to the right. CF flag get value of right (low) bit.\
+LSRC do same, but left (high) bit get value of CF.\
+SWAP simply swap the nibbles.\
 INV simply invert all the bits.
 
 ### LPM - Load Program Memory  
-This command read (1 byte of) data from ROM, not RAM. And this command write data to register.  
-The data stores in the same ROM that stores the commands themselves.
+This command read (1 byte of) data from ROM, not RAM. And this command write data to register.\
+The data stores in the same ROM that stores the commands themselves.\
 Also you can use LPMW to read the whole 16 bit word from ROM and store data to [register pair](#register-pairs).
 
 ### LD, ST - Memory commands  
-LD - LoaD data from memory  
-ST - STore data to memory  
-V - 0 for RAM and 1 for Video RAM  
-SRC - register to read  
-DST - register to write  
-EXT - register pair which store pointer to memory  
-D - Decrement pointer after use  
-U - Increment pointer after use  
-OFFSET4 - 4 bit integer offset (-8...+7)  
-(CPU will read/write memory with address ptr(EXT) + OFFSET4)  
+LD - LoaD data from memory\
+ST - STore data to memory\
+V - 0 for RAM and 1 for Video RAM\
+SRC - register to read\
+DST - register to write\
+EXT - register pair which store pointer to memory\
+D - Decrement pointer after use\
+U - Increment pointer after use\
+OFFSET4 - 4 bit integer offset (-8...+7)\
+(CPU will read/write memory with address ptr(EXT) + OFFSET4)\
 Examples:
 ```
 LD R0, X    ; read memory data from X pointer into the R0 register
@@ -225,21 +225,21 @@ LDV R7, V+1 ; **disabled** command, you can use displacement only with X, Y and 
 ```
 
 ### BRNCH - Branch commands  
-CALL - call a function by offset  
-AFCALL - call a function to an absolute address  
-RET - return to the address stored on the stack  
-RETI - return from interrupt to the address stored on the stack  
-JMP - go by offset  
-NOP - no operation (do nothing)  
-STOP - the processor will stop executing the program  
-JL, JE, JNE, JG, JZ, JNZ, JC, JNC, JHC, JNHC - conditional jump instructions  
-JL - jump if less  
-JE - jump if equal  
-JNE - jump if not equal  
-JG - jump if greater  
-JZ - jump if zero  
-JNZ - jump if not zero  
-JC - jump if carry  
-JNC - jump if not carry  
-JHC - jump if half carry  
+CALL - call a function by offset\
+AFCALL - call a function to an absolute address\
+RET - return to the address stored on the stack\
+RETI - return from interrupt to the address stored on the stack\
+JMP - go by offset\
+NOP - no operation (do nothing)\
+STOP - the processor will stop executing the program\
+JL, JE, JNE, JG, JZ, JNZ, JC, JNC, JHC, JNHC - conditional jump instructions\
+JL - jump if less\
+JE - jump if equal\
+JNE - jump if not equal\
+JG - jump if greater\
+JZ - jump if zero\
+JNZ - jump if not zero\
+JC - jump if carry\
+JNC - jump if not carry\
+JHC - jump if half carry\
 JNHC - jump if not half carry
