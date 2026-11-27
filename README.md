@@ -45,10 +45,10 @@ Not a very scary instruction set discrete logic processor.
 |   MOV |  DST |C| SRC |*|Z|z|I|i| 70 0111 0000| | MOV a constant or register to a register                    |
 |   LPM |  DST |0|EXT|D|U|-|-|-|W| 80 1000 0000| | Load Program Memory - Read data from [commands] ROM         |
 |    LD |  DST |0|EXT|D|U|OFFSET4| 90 1001 0000| | LoaD data from RAM to a register                            |
-|    IN |  DST |  PORT   |Z|z|I|i| A0 1010 0000| | INput data from port to a register                          |
 |--------------|8-7-6-5-4|-------|-------------| |-------------------------------------------------------------|
-|   OUT | PORT |1|    CONST or   | B1 1011 0001| | Output const to a port (This is one command, not two)       |
-|   OUT | PORT |0| SRC |PRT|X|O|o| B0 1011 0000| | Output register to a port (same OpCode, different bit 8)    |
+|    IN |  DST |  PORT   |Z|z|I|i| A0 1010 0000| | INput data from port to a register                          |
+|   OUT | PORT |1|    CONST or   | B1 1011 0001| | Output const to a port 0-7 (This is one command, not two)   |
+|   OUT | PORT |0| SRC |PRT|X|O|o| B0 1011 0000| | Output register to a port 0-31, same OpCode, different bit 8|
 |----------------------------------------------| |-------------------------------------------------------------|
 |    ST |  SRC |V|EXT|D|U|OFFSET4| C0 1100 0000| | STore a register to a RAM or a register pair to a Video RAM |
 |   CMP |  DST |C| SRC |-|   -   | D0 1101 0000|+| CoMPare a constant or register with a register              |
@@ -74,9 +74,9 @@ Not a very scary instruction set discrete logic processor.
 \* - means ZF, CF, HC [flags](#flags-register), \+ - means GF, EQ, LF flags
 
 ### Registers
-74HCPU has two register banks.
-First bank has 8 arithmetic registers.
-Second bank has 4 pointers (which can be used as 8 arithmetic registers).
+74HCPU has two register banks.\
+First bank has 8 arithmetic registers.\
+Second bank has 4 pointers (which can be used as 8 arithmetic registers).\
 You can change the active bank by writing BF bit of the [flags register](#flags-register).
 
 #### Bank0 (8 pcs 8 bits registers):
@@ -114,7 +114,7 @@ or 8 bit registers
 </tr>
 </table>
 
-Also, you can use the registers of bank 1 in the same way as bank 0: R0, R1, ... R7
+Also, you can use the registers of bank 1 in the same way as bank 0: R0, R1, ... R7\
 (R7 will store the high half of SP, R6 the low half).
 
 ### Flags register
@@ -222,8 +222,8 @@ ST Y, R1    ; write data from R1 into memory with address from Y pointer
 ST YI, R1   ; write data and increment Y pointer
 ST YD, R1   ; write data and decrement Y pointer
 ST Y+5, R1  ; write data into memory address Y+5
-LDV R7, V   ; read data from Video RAM with address V and store it into R7 (R7:R6 pair)
-LDV R7, V+1 ; **disabled** command, you can use displacement only with X, Y and SP pointers
+STV V, R7   ; write data from R7 (R7:R6 pair) into Video RAM with address V
+STV V+1, R7 ; **disabled** command, you can use displacement only with X, Y and SP pointers
 ```
 
 ### BRNCH - Branch commands  
