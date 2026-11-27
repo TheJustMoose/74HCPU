@@ -91,6 +91,7 @@ You can change the active bank by writing BF bit of the [flags register](#flags-
 <table>
 <tr>
 <td>
+
 |Name|Usage|
 |---|---|
 |V|Video Pointer (**17** bits)|
@@ -101,6 +102,7 @@ You can change the active bank by writing BF bit of the [flags register](#flags-
 </td>
 
 <td>
+
 |Name|Name|
 |---|---|
 |VH|VL|
@@ -125,7 +127,7 @@ Also, you can use the registers of bank 1 in the same way as bank 0: R0, R1, ...
 |3|LF|Less|Compare (CMP)|
 |2|ZF|Zero|Arithmetic|
 |1|CF|Carry|Arithmetic|
-|0|HCF|Half Carry|Arithmetic|
+|0|HC|Half Carry|Arithmetic|
 
 ### ADD, ADDC, AND, OR, XOR, MUL are binary commands  
 You can use it:\
