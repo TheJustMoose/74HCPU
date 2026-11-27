@@ -16,7 +16,7 @@ Not a very scary instruction set discrete logic processor.
 [UEMUL]()
 
 ## CPU structure
-![CPU structure](./CPU2.3.png)
+![CPU structure](./CPU2.4.png)
 
 ## How this CPU works?
 
