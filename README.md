@@ -44,13 +44,13 @@ Not a very scary instruction set discrete logic processor.
 |   UNO |  DST |0|-|TYP|F|-|-|-|-| 60 0110 0000|*| Unary commands INV, SWAP, LSR, LSRC                         |
 |   MOV |  DST |C| SRC |*|Z|z|I|i| 70 0111 0000| | MOV a constant or register to a register                    |
 |   LPM |  DST |0|EXT|D|U|-|-|-|W| 80 1000 0000| | Load Program Memory - Read data from [commands] ROM         |
-|    LD |  DST |V|EXT|D|U|OFFSET4| 90 1001 0000| | LoaD data from RAM to a register                            |
+|    LD |  DST |0|EXT|D|U|OFFSET4| 90 1001 0000| | LoaD data from RAM to a register                            |
 |    IN |  DST |  PORT   |Z|z|I|i| A0 1010 0000| | INput data from port to a register                          |
 |--------------|8-7-6-5-4|-------|-------------| |-------------------------------------------------------------|
 |   OUT | PORT |1|    CONST or   | B1 1011 0001| | Output const to a port (This is one command, not two)       |
 |   OUT | PORT |0| SRC |PRT|X|O|o| B0 1011 0000| | Output register to a port (same OpCode, different bit 8)    |
 |----------------------------------------------| |-------------------------------------------------------------|
-|    ST |  SRC |V|EXT|D|U|OFFSET4| C0 1100 0000| | STore a register to a RAM                                   |
+|    ST |  SRC |V|EXT|D|U|OFFSET4| C0 1100 0000| | STore a register to a RAM or a register pair to a Video RAM |
 |   CMP |  DST |C| SRC |-|   -   | D0 1101 0000|+| CoMPare a constant or register with a register              |
 |  CMPC |  DST |C| SRC |-|   -   | E0 1110 0000|+| Check flags then execute CMP                                |
 | BRNCH |  CALL  | 8 bit OFFSET  | F0 1111 0000| | CALL a function with a relative address (offset)            |
@@ -118,8 +118,8 @@ Also, you can use the registers of bank 1 in the same way as bank 0: R0, R1, ...
 ### Flags register
 |Bit|Flag Name|Usage|Reason|
 |---|---|---|---|
-|7|-|reserved|-|
-|6|BF|Bank|You can write it|
+|7|BF|Bank|You can write it|
+|6|VF|MSB for V pointer|-|
 |5|GF|Greater|Compare (CMP)|
 |4|~EQ|Equal (inverted)|Compare (CMP)|
 |3|LF|Less|Compare (CMP)|
@@ -128,22 +128,22 @@ Also, you can use the registers of bank 1 in the same way as bank 0: R0, R1, ...
 |0|HCF|Half Carry|Arithmetic|
 
 ### ADD, ADDC, AND, OR, XOR, MUL are binary commands  
-You can use it:  
-CMD Rd, Rs  
-Where Rd is destination register.  
-And Rs is source register.  
-These commands work like this:  
-Rd := Rd CMD Rs  
-For example, ADD command does this:  
-ADD R0, R1 -> R0 := R0 + R1  
-Also you can use immediate value:  
-CMD Rd, CONST  
+You can use it:
+CMD Rd, Rs
+Where Rd is destination register.
+And Rs is source register.
+These commands work like this:
+Rd := Rd CMD Rs
+For example, ADD command does this:
+ADD R0, R1 -> R0 := R0 + R1
+Also you can use immediate value:
+CMD Rd, CONST
 (You can use CONST with any command: ADD, ADDC, AND, OR, XOR, MUL, MOV...)
 
-The only exception to the use of the Rd register is MUL command.  
-A pair of registers is needed to store the multiplication results.  
-For example:  
-MUL R1, R2 will store result into R1:R0 pair.  
+The only exception to the use of the Rd register is MUL command.
+A pair of registers is needed to store the multiplication results.
+For example:
+MUL R1, R2 will store result into R1:R0 pair.
 That is, R1:R0 := R1 * R2.
 
 ### MUL Examples
