@@ -128,10 +128,10 @@ Also, you can use the registers of bank 1 in the same way as bank 0: R0, R1, ...
 |0|HCF|Half Carry|Arithmetic|
 
 ### ADD, ADDC, AND, OR, XOR, MUL are binary commands  
-You can use it:
-CMD Rd, Rs
-Where Rd is destination register.
-And Rs is source register.
+You can use it:\
+CMD Rd, Rs\
+Where Rd is destination register.\
+And Rs is source register.\
 These commands work like this:
 Rd := Rd CMD Rs
 For example, ADD command does this:
