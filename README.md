@@ -67,7 +67,7 @@ Not a very scary instruction set discrete logic processor.
 | BRNCH |   JNC  | 8 bit OFFSET  | FB 1111 1011| | Jump if Carry flag is not set (zero)                        |
 | BRNCH |   JHC  | 8 bit OFFSET  | FC 1111 1100| | Jump if Half Carry is set (one)                             |
 | BRNCH |  JNHC  | 8 bit OFFSET  | FD 1111 1101| | Jump if Half Carry is not set (zero)                        |
-| BRNCH |  RSRV  |               | FE 1111 1110| | Reserved (CPSE? FJMP? RESET?)                               |
+| BRNCH |  RSRV  |               | FE 1111 1110| | Reserved (CPSE? FJMP? RESET? AFCALL with 9 bit address?)    |
 | BRNCH |NOP/STOP|   1111 111x   | FF 1111 1111| | No OPeration (LSB is 1) or STOP CPU (LSB is 0)              |
 |----------------------------------------------|-|-------------------------------------------------------------|
 ```
