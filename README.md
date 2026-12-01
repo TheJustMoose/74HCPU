@@ -55,8 +55,8 @@ Not a very scary instruction set discrete logic processor.
 |  CMPC |  DST |C| SRC |-|   -   | E0 1110 0000|+| Check flags then execute CMP                                |
 | BRNCH |  CALL  | 8 bit OFFSET  | F0 1111 0000| | CALL a function with a relative address (offset)            |
 | BRNCH | AFCALL | Hi 8 bit ADDR | F1 1111 0001| | Absolute Far CALL (call a function at a 16-bit address)     |
-| BRNCH |   JMP  | 8 bit OFFSET  | F2 1111 0010| | JMP to a relative address                                   |
-| BRNCH |   RET  |I|  ARGs Num   | F3 1111 0011| | RETurn from function or Interrupt and remove ARGs from stack|
+| BRNCH |   RET  |I|  ARGs Num   | F2 1111 0010| | RETurn from function or Interrupt and remove ARGs from stack|
+| BRNCH |   JMP  | 8 bit OFFSET  | F3 1111 0011| | JMP to a relative address                                   |
 | BRNCH |    JL  | 8 bit OFFSET  | F4 1111 0100| | Jump if Less                                                |
 | BRNCH |    JE  | 8 bit OFFSET  | F5 1111 0101| | Jump if Equal                                               |
 | BRNCH |   JNE  | 8 bit OFFSET  | F6 1111 0110| | Jump if Not Equal                                           |
