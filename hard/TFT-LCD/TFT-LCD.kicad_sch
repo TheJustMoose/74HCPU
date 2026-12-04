@@ -17,8 +17,8 @@
 					)
 				)
 			)
-			(property "Value" ""
-				(at 0 0 0)
+			(property "Value" "TFT-LCD"
+				(at 19.304 -47.752 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -66,7 +66,7 @@
 				)
 			)
 			(symbol "TFT-LCD_1_1"
-				(text "TFT LCD\n480 x 272"
+				(text "480 x 272"
 					(at 19.304 -50.8 0)
 					(effects
 						(font
@@ -614,7 +614,7 @@
 						)
 					)
 				)
-				(pin no_connect line
+				(pin input line
 					(at -2.54 -78.74 0)
 					(length 2.54)
 					(name "NC"
@@ -686,7 +686,7 @@
 						)
 					)
 				)
-				(pin no_connect line
+				(pin input line
 					(at -2.54 -88.9 0)
 					(length 2.54)
 					(name "NC"
@@ -1075,6 +1075,134 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
+		(at 38.1 88.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "97194fc5-613c-4ddf-9684-75bec45ec0c8")
+		(property "Reference" "H5"
+			(at 40.64 87.6299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 40.64 90.1699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 38.1 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 38.1 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 38.1 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "TFT-LCD"
+				(path "/ebadfbaa-e106-4606-a067-36478d9bc6b2"
+					(reference "H5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 38.1 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "989a4f92-3ff3-4358-90ca-f8544553fab6")
+		(property "Reference" "H6"
+			(at 40.64 100.3299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 40.64 102.8699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 38.1 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 38.1 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 38.1 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "TFT-LCD"
+				(path "/ebadfbaa-e106-4606-a067-36478d9bc6b2"
+					(reference "H6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
 		(at 38.1 38.1 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1139,16 +1267,16 @@
 	)
 	(symbol
 		(lib_id "Common:TFT-LCD")
-		(at 193.04 35.56 0)
+		(at 129.54 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "be223551-218a-4d3c-aefe-9f9466c13847")
+		(uuid "ff5fc4cc-028b-448e-b956-89366db87be7")
 		(property "Reference" "D1"
-			(at 232.41 86.3599 0)
+			(at 168.91 86.3599 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1156,8 +1284,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "~"
-			(at 232.41 88.8999 0)
+		(property "Value" "TFT-LCD"
+			(at 168.91 88.8999 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1166,7 +1294,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 193.04 35.56 0)
+			(at 129.54 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1175,7 +1303,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 35.56 0)
+			(at 129.54 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1184,7 +1312,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 193.04 35.56 0)
+			(at 129.54 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1192,125 +1320,125 @@
 				(hide yes)
 			)
 		)
-		(pin "4"
-			(uuid "63b5b506-7409-4486-b9ea-3ab2141cf82c")
-		)
-		(pin "5"
-			(uuid "bc0936e3-5449-4888-8f9b-5259b15b4791")
-		)
-		(pin "35"
-			(uuid "bf265155-e997-410a-9bf2-07d1c8687211")
-		)
-		(pin "30"
-			(uuid "1c28d70b-78f6-4068-bffe-d05a0bb87dd5")
-		)
-		(pin "38"
-			(uuid "d52ba465-357e-4958-99ac-abb23faf176e")
-		)
-		(pin "40"
-			(uuid "219f8410-4c04-4bea-b797-dfb63398b407")
-		)
-		(pin "28"
-			(uuid "638edcee-c8f7-4318-aacd-289a7fdb2bdb")
-		)
-		(pin "17"
-			(uuid "fd334704-b36c-40ea-8075-ce5b156951b9")
-		)
-		(pin "1"
-			(uuid "e06c138a-da6c-4354-bf04-e5ee62c1fada")
-		)
-		(pin "14"
-			(uuid "8c5da3e3-88b6-4177-9e06-86214185d608")
-		)
-		(pin "10"
-			(uuid "1e343519-ec3b-4297-adbe-2464f6c02b52")
-		)
-		(pin "2"
-			(uuid "f45a2161-f43e-4d16-85d2-3873bafea1ca")
-		)
-		(pin "20"
-			(uuid "3521af83-50ba-4012-af5b-21eb4802ccd4")
-		)
-		(pin "22"
-			(uuid "86c152e1-7407-4496-9db9-bf0d682e758c")
-		)
-		(pin "25"
-			(uuid "127b59ed-785d-4138-b002-a0be9fb89415")
-		)
-		(pin "26"
-			(uuid "be228b86-f1ba-492b-a8c8-0a9209d9870a")
-		)
-		(pin "27"
-			(uuid "e8367f97-14f4-472c-a60b-bad387a8f108")
-		)
-		(pin "29"
-			(uuid "f515c4de-fb0d-456c-b57e-d8180acf485c")
-		)
-		(pin "32"
-			(uuid "b34f79fb-3eaf-4672-b93c-8bb6d13d165a")
-		)
-		(pin "23"
-			(uuid "062e94b6-1c7c-4775-bdcb-6fb11a206db1")
-		)
-		(pin "8"
-			(uuid "1397826c-5002-4da5-84e0-6a74666fa169")
-		)
 		(pin "15"
-			(uuid "c2b3f7eb-4e4f-4d55-98ea-1c24f4d1cf01")
-		)
-		(pin "3"
-			(uuid "3e23e9cb-2a57-449f-a50c-cddf467c0d57")
-		)
-		(pin "11"
-			(uuid "7f9c5bb7-79a2-43b8-b0bb-69c567b6ebcd")
-		)
-		(pin "16"
-			(uuid "01471840-e7e4-4d93-a0fe-2903ec445e09")
-		)
-		(pin "12"
-			(uuid "5f11f24f-bc0f-43ab-a8ce-14ae993640e6")
-		)
-		(pin "6"
-			(uuid "1a011d85-c98c-4f92-befc-e749522d42dd")
-		)
-		(pin "21"
-			(uuid "880bee27-8a68-4447-a8a5-f3d73805aaea")
-		)
-		(pin "24"
-			(uuid "faded2fc-a883-4d0f-aec9-cf395532c561")
-		)
-		(pin "31"
-			(uuid "33df2952-6790-4760-8f04-161f8bf31462")
-		)
-		(pin "33"
-			(uuid "f3df1e99-29fe-43f4-af2e-54c44a77ef20")
-		)
-		(pin "13"
-			(uuid "c4e681f3-1a62-469b-9954-f4444ff95ae0")
-		)
-		(pin "7"
-			(uuid "11d7e359-f141-4363-9d88-2f7424cfc339")
+			(uuid "6d1b6391-13b9-4ddc-bfd7-7f22b257ded0")
 		)
 		(pin "18"
-			(uuid "5d8de2ac-0e8e-469b-b875-19ae8b099d1f")
-		)
-		(pin "9"
-			(uuid "73b09811-3c1e-4a90-9d83-496b7a3f0bfd")
+			(uuid "e26caca0-3ec3-4e98-8ec2-a2c22900300e")
 		)
 		(pin "19"
-			(uuid "d120b9b5-6ea1-4133-8266-57c4b68c6db9")
+			(uuid "f52bb4e0-da1e-48f4-9dcf-7512d0f03445")
 		)
-		(pin "34"
-			(uuid "95437a98-6b48-4825-9588-ae5b66376170")
+		(pin "9"
+			(uuid "8a636917-5caf-42cd-b2b9-99e7aa827f4d")
 		)
-		(pin "36"
-			(uuid "09a2b4f7-240f-4e28-9078-ff26a880127e")
+		(pin "12"
+			(uuid "16340a3a-b5c0-4e0a-a9fc-0534359518bc")
 		)
-		(pin "37"
-			(uuid "59e3e173-3058-4ca2-a0db-ae5a0259a427")
+		(pin "20"
+			(uuid "7dcb4219-b17f-4b71-9264-e8dff51a6bac")
+		)
+		(pin "21"
+			(uuid "80ad8644-5c9f-496e-a9a1-dbc2b89e6dc7")
+		)
+		(pin "1"
+			(uuid "df7ad985-1353-400f-8ad4-cae0248d3e3b")
+		)
+		(pin "22"
+			(uuid "9dbcefbc-731d-42a3-92de-44b65e81ba93")
+		)
+		(pin "23"
+			(uuid "0f3d4899-7167-43eb-9f4e-067a2213ec89")
+		)
+		(pin "2"
+			(uuid "8f841336-2ede-48f5-ba90-a036b40068b6")
+		)
+		(pin "3"
+			(uuid "eed19367-1915-4f43-b14a-97826dba1537")
+		)
+		(pin "4"
+			(uuid "1124ae22-dd9f-4ac8-b7e7-587e79e49c18")
+		)
+		(pin "6"
+			(uuid "8ee70bf8-3ada-481a-b869-c53b1775fc81")
+		)
+		(pin "5"
+			(uuid "d5b1f335-1a7c-4c5e-a428-c20845b848d6")
+		)
+		(pin "7"
+			(uuid "9eb2a264-b2f8-413c-8626-89a0b5fa9fe7")
+		)
+		(pin "8"
+			(uuid "d1bed57a-7e23-4f3a-bcab-6d8e2e431dc1")
+		)
+		(pin "10"
+			(uuid "2b49aa31-15e0-43fd-ba93-973922c7ed84")
+		)
+		(pin "11"
+			(uuid "1ff54fb9-ff69-4067-87dc-1c13cf4d88a5")
+		)
+		(pin "13"
+			(uuid "8b2cc381-f348-4ed3-9297-315e911061e0")
+		)
+		(pin "14"
+			(uuid "0dabe9db-ffdf-4fda-8735-11e9c8912dcd")
+		)
+		(pin "16"
+			(uuid "f28e9860-f8f1-441f-ab26-a7c91b328aef")
+		)
+		(pin "17"
+			(uuid "e9142584-59a9-4d3b-9bfe-231c708edde0")
+		)
+		(pin "38"
+			(uuid "e7d5f21e-aa26-460b-bcb9-94dca937134b")
+		)
+		(pin "27"
+			(uuid "a8dd14a7-c1e7-4f34-ad01-d332c9f95bf9")
 		)
 		(pin "39"
-			(uuid "f2107b9e-5b65-48ee-8ecc-30025a678941")
+			(uuid "de1ed986-1507-484d-bac0-d05c0f287bfd")
+		)
+		(pin "31"
+			(uuid "0c8dea30-06d2-4450-b340-b4a3d66b1aba")
+		)
+		(pin "34"
+			(uuid "a74f48ee-2b2f-4248-99a3-bd306d56a137")
+		)
+		(pin "40"
+			(uuid "28a70af5-7dd2-4516-839f-ed0fa38b0d1d")
+		)
+		(pin "29"
+			(uuid "99a1ff36-7419-4be4-8283-a02f751e6eca")
+		)
+		(pin "37"
+			(uuid "26646d2a-a7eb-4a96-99e0-f8882a92ddf1")
+		)
+		(pin "26"
+			(uuid "f8703393-84e7-44e4-9867-5a4e80b15eab")
+		)
+		(pin "25"
+			(uuid "ac5bf27b-bdff-4185-bf1c-fe05b141c27d")
+		)
+		(pin "33"
+			(uuid "c9fca2fd-98a6-402a-aeb3-b3bae9e163f0")
+		)
+		(pin "28"
+			(uuid "701549cf-6ed2-4009-89fa-37bfc5bb849e")
+		)
+		(pin "35"
+			(uuid "9ad9556d-c42a-44cd-af07-2f43dd7093b2")
+		)
+		(pin "32"
+			(uuid "b76f67f3-63b9-4290-85fe-0462272ae6d5")
+		)
+		(pin "36"
+			(uuid "2ddc6016-c7b4-4e9a-8fd3-36b67e033df1")
+		)
+		(pin "30"
+			(uuid "41a9eb58-a34f-4e2d-ab0c-c4e2adf44c82")
+		)
+		(pin "24"
+			(uuid "16f7357e-42f0-423b-b39e-13854490a5c7")
 		)
 		(instances
 			(project ""
