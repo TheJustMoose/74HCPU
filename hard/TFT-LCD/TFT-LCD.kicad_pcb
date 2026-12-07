@@ -1320,7 +1320,7 @@
 		(property "Reference" "D1"
 			(at -24.01 -18.415 0)
 			(layer "B.SilkS")
-			(uuid "1780074b-cde8-4ce8-918d-b4f78a7b114a")
+			(uuid "82c72568-016b-44f1-9064-1f138c6cd2b4")
 			(effects
 				(font
 					(size 1 1)
@@ -1332,7 +1332,7 @@
 		(property "Value" "TFT-LCD"
 			(at -24.01 -9.115 0)
 			(layer "B.Fab")
-			(uuid "e92d1fe4-986c-4a2d-a54a-7f71f6007b1a")
+			(uuid "5a451f7e-2cd2-404f-abc6-06781f6c9243")
 			(effects
 				(font
 					(size 1 1)
@@ -1345,7 +1345,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "992c898f-d73a-452a-8abb-0f821a5f0f75")
+			(uuid "2bcf50f3-5004-4b2c-af59-a2ce3498c3be")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1357,7 +1357,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "fe659be8-b0dc-4ef9-8589-74dd20916f37")
+			(uuid "3befbfab-9679-4737-bfea-3d3d7cdeba07")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2520,6 +2520,102 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "afff45fc-98bb-4227-9e85-1df1c3ce942b")
+	)
+	(segment
+		(start 79.62 89.46)
+		(end 79.62 92.075)
+		(width 0.3)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "05c21e75-03ae-4c00-a333-3bd223ca1dc6")
+	)
+	(segment
+		(start 75.12 89.46)
+		(end 75.12 92.075)
+		(width 0.3)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "0d4dde73-3e05-4f00-9f73-0ab33700fca0")
+	)
+	(segment
+		(start 72.12 89.46)
+		(end 72.12 92.075)
+		(width 0.3)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "311db511-6bd4-42cd-9839-64589f99d769")
+	)
+	(segment
+		(start 75.62 89.46)
+		(end 75.62 92.075)
+		(width 0.3)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "330b2ee7-3338-4e17-80be-b762de1cdba3")
+	)
+	(segment
+		(start 76.12 89.46)
+		(end 76.12 92.075)
+		(width 0.3)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "3fd39476-6b02-4968-a609-cf08888c0f65")
+	)
+	(segment
+		(start 83.62 89.46)
+		(end 83.62 92.075)
+		(width 0.3)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "77f6a647-f360-4206-b6ed-b01fc5b3457e")
+	)
+	(segment
+		(start 68.62 89.46)
+		(end 68.62 92.075)
+		(width 0.3)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "ac3a9c3e-d6a5-48bc-9d25-8556d0c6523d")
+	)
+	(segment
+		(start 68.58 92.075)
+		(end 85.09 92.075)
+		(width 0.6)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "b2c4d6bd-156e-496d-b4b0-d5034f72ecc5")
+	)
+	(segment
+		(start 83.12 89.46)
+		(end 83.12 92.075)
+		(width 0.3)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "ca6a1804-32a3-4e5f-a5f9-0a7ea90c5c75")
+	)
+	(segment
+		(start 80.12 89.46)
+		(end 80.12 92.075)
+		(width 0.3)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "cca5e6a4-7f80-40c0-a192-71d2634f98ec")
+	)
+	(segment
+		(start 85.12 89.46)
+		(end 85.12 92.075)
+		(width 0.3)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "d35b4e7f-5519-4a14-977e-d7f378b99847")
+	)
+	(segment
+		(start 84.12 89.46)
+		(end 84.12 92.075)
+		(width 0.3)
+		(layer "B.Cu")
+		(net 1)
+		(uuid "de2f0143-896d-4312-a792-67ca1f95fe98")
 	)
 	(embedded_fonts no)
 )
