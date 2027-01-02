@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "C:\\PROJECT\\github\\74HCPU\\hard\\!ALU\\ALU_PCB\\ALU.kicad_sch")
-    (date "2026-12-04T23:13:54+0300")
+    (date "2027-01-02T15:40:44+0300")
     (tool "Eeschema 9.0.6")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
@@ -1174,11 +1174,11 @@
       (node (ref "J27") (pin "1") (pinfunction "Pin_1") (pintype "passive"))
       (node (ref "U3") (pin "28") (pinfunction "~{OE}") (pintype "input")))
     (net (code "44") (name "/~{RSRV}") (class "Default")
-      (node (ref "J12") (pin "1") (pinfunction "Pin_1") (pintype "passive"))
-      (node (ref "U9") (pin "20") (pinfunction "~{Expand}") (pintype "input")))
-    (net (code "45") (name "/~{SWAP}") (class "Default")
       (node (ref "J11") (pin "1") (pinfunction "Pin_1") (pintype "passive"))
       (node (ref "U8") (pin "20") (pinfunction "~{Expand}") (pintype "input")))
+    (net (code "45") (name "/~{SWAP}") (class "Default")
+      (node (ref "J12") (pin "1") (pinfunction "Pin_1") (pintype "passive"))
+      (node (ref "U9") (pin "20") (pinfunction "~{Expand}") (pintype "input")))
     (net (code "46") (name "/~{XOR}") (class "Default")
       (node (ref "J26") (pin "1") (pinfunction "Pin_1") (pintype "passive"))
       (node (ref "U4") (pin "28") (pinfunction "~{OE}") (pintype "input")))

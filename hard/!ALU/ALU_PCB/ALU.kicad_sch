@@ -3772,7 +3772,7 @@
 	)
 	(text "RSRV"
 		(exclude_from_sim no)
-		(at 330.2 179.07 0)
+		(at 259.334 179.324 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -3805,7 +3805,7 @@
 	)
 	(text "SWAP"
 		(exclude_from_sim no)
-		(at 260.35 179.07 0)
+		(at 329.184 178.816 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -5982,7 +5982,7 @@
 		)
 		(uuid "13ddf6b2-4d74-4d54-a12d-678c2f0eda61")
 	)
-	(label "~{SWAP}"
+	(label "~{RSRV}"
 		(at 271.78 184.15 0)
 		(effects
 			(font
@@ -6992,7 +6992,7 @@
 		)
 		(uuid "696e65a6-c0b1-4b67-8176-b5dae6a08708")
 	)
-	(label "~{RSRV}"
+	(label "~{SWAP}"
 		(at 347.98 177.165 0)
 		(effects
 			(font
@@ -8402,7 +8402,7 @@
 		)
 		(uuid "e6a551e5-0398-4868-820f-3995c0a0c0cb")
 	)
-	(label "~{SWAP}"
+	(label "~{RSRV}"
 		(at 278.13 177.165 0)
 		(effects
 			(font
@@ -8412,7 +8412,7 @@
 		)
 		(uuid "e81d8df6-155e-42e6-b46b-e34b5a25f4fc")
 	)
-	(label "~{RSRV}"
+	(label "~{SWAP}"
 		(at 341.63 184.15 0)
 		(effects
 			(font
